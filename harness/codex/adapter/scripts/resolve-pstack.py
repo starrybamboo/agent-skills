@@ -3,6 +3,9 @@ import os
 import re
 import sys
 
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
+
 home = Path.home()
 codex_home = Path(os.environ.get("CODEX_HOME", home / ".codex")).expanduser()
 override = os.environ.get("PSTACK_ROOT")
@@ -10,7 +13,7 @@ override = os.environ.get("PSTACK_ROOT")
 if override:
     path = Path(override).expanduser().resolve()
     if (path / "skills/poteto-mode/SKILL.md").is_file():
-        print(path)
+        print(path.as_posix())
         raise SystemExit(0)
     print(
         f"PSTACK_ROOT does not contain skills/poteto-mode/SKILL.md: {path}",
@@ -20,7 +23,7 @@ if override:
 
 installed = codex_home / "pstack-codex/upstream"
 if (installed / "skills/poteto-mode/SKILL.md").is_file():
-    print(installed.resolve())
+    print(installed.resolve().as_posix())
     raise SystemExit(0)
 
 candidates = []
@@ -45,4 +48,4 @@ if not valid:
     )
     raise SystemExit(1)
 
-print(max(valid, key=version_key))
+print(max(valid, key=version_key).as_posix())
