@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { check, generate, install, skills, status } from './codex-harness.mjs';
+import { check, generate, install, root, skills, status } from './codex-harness.mjs';
 
 async function write(file, text) {
   await fs.mkdir(path.dirname(file), { recursive: true });
@@ -118,4 +119,41 @@ test('reinstall removes a previously generated wrapper that left upstream', asyn
   await generate(base);
   await install(base, { codexHome });
   await assert.rejects(fs.access(path.join(codexHome, 'skills/bro')), { code: 'ENOENT' });
+});
+
+test('generated pstack includes executable codex-delegate.sh that enforces delegation guards', async t => {
+  const generatedScript = path.join(root, 'harness/codex/skills/pstack/scripts/codex-delegate.sh');
+  const stat = await fs.stat(generatedScript);
+  assert.ok((stat.mode & 0o111) !== 0, 'codex-delegate.sh must be executable');
+
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'pstack-delegate-test-'));
+  t.after(() => fs.rm(tmp, { recursive: true, force: true }));
+  const brief = path.join(tmp, 'brief.md');
+  const reviewBrief = path.join(tmp, 'review-brief.md');
+  const report = path.join(tmp, 'report.md');
+  await fs.writeFile(brief, 'Implement feature X.\n');
+  await fs.writeFile(reviewBrief, 'Read-Only Review of feature X.\n');
+
+  execFileSync('bash', ['-n', generatedScript], { stdio: 'pipe' });
+
+  const nested = spawnSync('bash', [generatedScript, 'run', '-w', tmp, '-m', 'gpt-test', '-b', brief, '-o', report], {
+    env: { ...process.env, CODEX_DELEGATED_SUBPROCESS: '1' },
+    encoding: 'utf8',
+  });
+  assert.equal(nested.status, 2);
+  assert.match(nested.stderr, /refused nested delegation/);
+
+  const smuggled = spawnSync('bash', [generatedScript, 'run', '-w', tmp, '-m', 'gpt-test', '-b', reviewBrief, '-o', report], {
+    env: { ...process.env, CODEX_DELEGATED_SUBPROCESS: '0' },
+    encoding: 'utf8',
+  });
+  assert.equal(smuggled.status, 2);
+  assert.match(smuggled.stderr, /refused read-only \/ independent review brief/);
+
+  const noGate = spawnSync('bash', [generatedScript, 'review', '-w', tmp, '-m', 'gpt-test', '-b', reviewBrief, '-o', report], {
+    env: { ...process.env, CODEX_DELEGATED_SUBPROCESS: '0' },
+    encoding: 'utf8',
+  });
+  assert.equal(noGate.status, 2);
+  assert.match(noGate.stderr, /-g <gate-cmd> is required/);
 });

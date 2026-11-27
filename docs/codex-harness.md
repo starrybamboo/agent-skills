@@ -7,7 +7,9 @@ Cursor tools into Codex without translation.
 ## Artifacts
 
 - `harness/codex/adapter/` is the maintained Codex adapter: router Skill, tool
-  mapping, subagent briefs, and source resolver.
+  mapping, subagent briefs, source resolver, and `scripts/codex-delegate.sh`
+  for cross-model `run` / `review -g` / `resume` delegation (isolating subprocesses,
+  enforcing pre-review gates, and locking single-snapshot read-only reviews).
 - `harness/codex/skills/` is generated from `plugins/pstack/skills/`.
 - `harness/codex/state.json` records the pstack version, upstream revision, and
   generated Skill names.
@@ -18,6 +20,8 @@ The adapter maps:
 - Structured questions to plain-text product decisions.
 - Todo tools to a visible checklist.
 - Skill calls to direct reads of the pinned `SKILL.md`.
+- Cursor `create-skill` to the host's Codex `skill-creator`, resolved and read
+  when the calling workflow reaches skill authoring.
 - Claude, Grok, and other host-specific model slugs to parent-model inheritance
   unless the user explicitly configures a Codex override.
 
@@ -50,6 +54,12 @@ this harness. It writes the managed payload and installation state under
 `$CODEX_HOME/pstack-codex/`. The default `CODEX_HOME` is `~/.codex`.
 
 ## Host limits
+
+The [skill-authoring mapping](../harness/codex/adapter/references/codex-adapter.md#host-skill-authoring)
+requires an available Codex `skill-creator`; the collection does not bundle it.
+It preserves the caller's scope and approval requirements. Cursor-specific
+optimization or benchmark loops are not provided by this mapping; report any
+requested loop that the installed creator cannot run.
 
 The harness does not provide Cursor Automations, webhooks, routine wakes,
 Bugbot, Cursor cloud agents, Claude live artifacts, or automatic Claude model

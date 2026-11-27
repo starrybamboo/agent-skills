@@ -11,6 +11,10 @@ This collection keeps pstack as its primary workflow. Cursor Team Kit supplies t
 | `create-skill` | Cursor built-in, not supplied in the public kit | Not installed by this collection. Use a separately available, verified authoring tool when needed; report the difference. |
 | Cursor `/loop`, `/autopilot`, plan mode, Automations, cloud agents, Bugbot, built-in PR tools | Host capabilities, not portable skill folders | Follow the official pstack Claude Code adapter. Installing a skill cannot grant these capabilities. |
 
+For Codex, the [harness](codex-harness.md#host-limits) explicitly maps
+`create-skill` to an available host `skill-creator`. This is a host-native
+replacement, not a port of Cursor's builtin or a Claude Code mapping.
+
 The source is `cursor/plugins/cursor-team-kit` at the revision recorded in `upstreams.lock.json`. Its original tree is retained under `plugins/cursor-team-kit/upstream/`. The generated manifest selects four skill directories. The upstream `agents/`, `rules/`, and other skills remain source material, outside Claude Code's automatic component directories and outside the manifest selection.
 
 These four skills use repository-native commands, shell tools, Playwright or CDP. They do not require a Cursor account. Browser binaries, Playwright, tmux and the application's own dependencies still have to exist where the task runs; the collection does not install or authenticate them.

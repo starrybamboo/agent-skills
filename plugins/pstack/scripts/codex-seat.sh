@@ -1,16 +1,13 @@
 #!/usr/bin/env bash
-# Runs one non-Claude seat through Codex and returns the seat's real exit code.
+# Runs one non-Claude seat with full local access and no time limit.
+# Resumes by session id when given and returns the seat's real exit code.
 set -euo pipefail
 
 if [[ $# -lt 5 || $# -gt 6 ]]; then
-  echo 'Usage: codex-seat.sh <worktree> <model> <effort> <brief-file> <output-file> [read-only]' >&2
+  echo 'Usage: codex-seat.sh <worktree> <model> <effort> <brief-file> <output-file> [<session-id>]' >&2
   exit 2
 fi
-worktree=$1 model=$2 effort=$3 brief=$4 output=$5 sandbox=workspace-write
-if [[ $# -eq 6 ]]; then
-  [[ $6 == read-only ]] || { echo "Unknown mode: $6" >&2; exit 2; }
-  sandbox=read-only
-fi
+worktree=$1 model=$2 effort=$3 brief=$4 output=$5
 
 # A local gateway must not go through an HTTP proxy.
 export NO_PROXY="127.0.0.1,localhost${NO_PROXY:+,$NO_PROXY}"
@@ -18,13 +15,15 @@ export no_proxy="$NO_PROXY"
 
 prompt=$(<"$brief")
 cd "$worktree"
-limit=${CODEX_SEAT_TIMEOUT:-1500}
-runner=()
-if command -v timeout >/dev/null; then runner=(timeout "$limit"); fi
+args=(exec)
+if [[ $# -eq 6 ]]; then args+=(resume); fi
+args+=(--skip-git-repo-check --dangerously-bypass-approvals-and-sandbox -m "$model"
+  -c "model_reasoning_effort=\"$effort\"")
+if [[ $# -eq 6 ]]; then args+=("$6"); fi
 set +e
-"${runner[@]}" codex exec --skip-git-repo-check -s "$sandbox" -m "$model" \
-  -c "model_reasoning_effort=\"$effort\"" "$prompt" </dev/null >"$output" 2>&1
+codex "${args[@]}" "$prompt" </dev/null >"$output" 2>&1
 code=$?
 set -e
-echo "$model exit=$code"
+session=$(sed -nE 's/^session id: ([[:xdigit:]]{8}(-[[:xdigit:]]{4}){3}-[[:xdigit:]]{12})[[:space:]]*$/\1/p' "$output" | tail -n 1)
+echo "$model exit=$code session=${session:-unknown}"
 exit "$code"

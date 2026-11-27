@@ -12,10 +12,10 @@
       "destination": "plugins/pstack",
       "license": "MIT",
       "patches": "patches/pstack",
-      "revision": "ae5650febf4320793844c12c4adaa937f417f8da",
-      "version": "0.15.36",
+      "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+      "version": "0.15.48",
       "patchFiles": {
-        "0001-multi-model-seats.patch": "8053dfaf3a05b432b6d79da3060bbca5cd0f4c289e7a6791dc3fb8ca3a60a2ff"
+        "0001-multi-model-seats.patch": "e49d57b2be150d9c9c53fb1f9dbed93bb56f88a2418d745d37a2c9a64305b026"
       }
     },
     {
@@ -34,7 +34,7 @@
           "verify-this"
         ]
       },
-      "revision": "ae5650febf4320793844c12c4adaa937f417f8da",
+      "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
       "version": "1.2.0"
     }
   ],
@@ -365,7 +365,14 @@
       "name": "reflect",
       "source": "pstack",
       "entrypoint": "plugins/pstack/skills/reflect/SKILL.md",
-      "description": "Spawn three parallel review subagents over the active transcript, surface learnings, and route each to a concrete edit on an existing skill. Use when the user says reflect.",
+      "description": "Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says reflect.",
+      "disableModelInvocation": true
+    },
+    {
+      "name": "reframe",
+      "source": "pstack",
+      "entrypoint": "plugins/pstack/skills/reframe/SKILL.md",
+      "description": "Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for /reframe.",
       "disableModelInvocation": true
     },
     {
@@ -442,7 +449,7 @@
       "name": "why",
       "source": "pstack",
       "entrypoint": "plugins/pstack/skills/why/SKILL.md",
-      "description": "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Discovers available MCPs and queries each evidence category (source control, issue tracker, long-form docs, real-time chat, infrastructure observability, error tracking, product analytics warehouse) in parallel, then returns a cited read on decisions and tradeoffs. Use how for runtime behavior.",
+      "description": "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Returns a cited read on decisions and tradeoffs. Use how for runtime behavior.",
       "disableModelInvocation": true
     },
     {
