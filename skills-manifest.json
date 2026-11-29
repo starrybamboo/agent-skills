@@ -12,8 +12,8 @@
       "destination": "plugins/pstack",
       "license": "MIT",
       "patches": "patches/pstack",
-      "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
-      "version": "0.15.48",
+      "revision": "4d5593ed7f5d978ab643800443aad3d8c131d289",
+      "version": "0.15.49",
       "patchFiles": {
         "0001-multi-model-seats.patch": "e49d57b2be150d9c9c53fb1f9dbed93bb56f88a2418d745d37a2c9a64305b026"
       }
@@ -34,7 +34,7 @@
           "verify-this"
         ]
       },
-      "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+      "revision": "4d5593ed7f5d978ab643800443aad3d8c131d289",
       "version": "1.2.0"
     }
   ],
@@ -400,7 +400,7 @@
       "name": "statechart",
       "source": "pstack",
       "entrypoint": "plugins/pstack/skills/statechart/SKILL.md",
-      "description": "Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. The report gives the shortest path to each state that breaks a rule. Use for /statechart, or to show a bug as a path through states.",
+      "description": "Check a TLA+ model or a Lean 4 proof and draw it as Mermaid. For TLA+, checks rules with TLC and shows shortest bug paths. For Lean 4, draws lemma dependencies and proof trees in plain English, flagging unproven gaps, failing steps, native code, and custom axioms. Use for /statechart.",
       "disableModelInvocation": true
     },
     {
