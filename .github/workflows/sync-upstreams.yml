@@ -7,6 +7,7 @@ on:
       - scripts/upstreams.mjs
       - scripts/codex-harness.mjs
       - scripts/publish-sync.sh
+      - scripts/sync-changes.mjs
       - harness/codex/adapter/**
       - package.json
       - .github/workflows/sync-upstreams.yml
@@ -40,7 +41,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if git show-ref --verify --quiet refs/remotes/origin/sync/pstack; then
             git switch --create sync/pstack origin/sync/pstack
-            git merge --no-edit origin/main
+            git merge --no-edit -X theirs origin/main
           else
             git switch --create sync/pstack
           fi

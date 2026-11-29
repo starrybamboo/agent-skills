@@ -8,7 +8,7 @@ pstack skills use Cursor names. In Claude Code, read this file once per session,
 | --- | --- |
 | `Task` | `Agent` |
 | `AskQuestion` | `AskUserQuestion`. In `-p` mode it is absent, so ask in plain text. |
-| Open a todolist | Use `TodoWrite` if the session offers it. Otherwise keep the list in your reply and update it at each phase. |
+| Open a todolist, or copy steps into the todolist tool | Use `TodoWrite` if the session offers it. Otherwise keep the list in your reply and update it at each phase. |
 | Run another pstack skill (`/name` or "the **name** skill") | `Read` `<pstack>/skills/<name>/SKILL.md` and follow it. The `Skill` tool refuses most pstack skills. When you tell the user to type it, write `/pstack:<name>`. |
 | `Grep`, `Glob` | `Bash` with `rg` when the session has no `Grep` or `Glob`. |
 
@@ -18,6 +18,7 @@ pstack skills use Cursor names. In Claude Code, read this file once per session,
 | --- | --- |
 | `subagent_type: generalPurpose` | `subagent_type: "general-purpose"` |
 | `poteto-agent`, `comment-sicko` | `pstack:poteto-agent`, `pstack:comment-sicko` |
+| The `model:` line in `poteto-agent`'s file | It holds a Cursor slug. Pass `model` and `effort` on every `Agent` call that spawns `pstack:poteto-agent`, mapped with the Models table, so that slug never reaches the API. |
 | `readonly: true` | `subagent_type: "Explore"`. It keeps `Bash`, so the brief also says "do not edit files", and you check `git status` afterward. |
 | `readonly: false` | `general-purpose`. It keeps the session's MCP servers. |
 | `environment: "cloud"` | `isolation: "worktree"`. Name the branch or commit the worker checks out. |
@@ -32,7 +33,7 @@ pstack skills use Cursor names. In Claude Code, read this file once per session,
 | Cursor | Claude Code |
 | --- | --- |
 | `claude-<family>-<version>-<effort>[-fast]`, such as `claude-opus-5-5-xhigh` | `model: "opus"` and `effort: "xhigh"`. `model` takes only `opus`, `sonnet`, `haiku`, `fable`. Drop `-fast`. |
-| A `grok-*`, `gpt-*`, or other non-Claude slug | Omit `model` so the agent runs on the session model, and say so. |
+| A `gemini-*` or other non-Claude slug | Omit `model` so the agent runs on the session model, and say so. |
 | `auto` or `inherit-parent` | Omit `model`. |
 | The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | `~/.claude/rules/pstack-models.md`. Claude Code loads it into every new session, so its role lines are already in context. If they are not, read the file. If the file or the role's line is missing, use the skill's default slug. |
 | A role value `<model> <effort>`, such as `opus high` | `model: "opus"` and `effort: "high"`. |
@@ -42,14 +43,14 @@ pstack skills use Cursor names. In Claude Code, read this file once per session,
 A role entry `codex:<model> <effort>`, such as `codex:gpt-6.1-sol xhigh`, is a seat on another model family. `Agent` cannot run it, so never pass it as `model` and never fall back to the session model. Run it from `Bash` in the background:
 
 ```bash
-<pstack>/scripts/codex-seat.sh <worktree> <model> <effort> <brief-file> <output-file> [read-only]
+<pstack>/scripts/codex-seat.sh <worktree> <model> <effort> <brief-file> <output-file> [<session-id>]
 ```
 
-- Give each writing seat its own worktree with its dependencies installed. Pass `read-only` for a seat that only judges.
+- The seat runs with full local access: no sandbox and no time limit. Give each writing seat its own worktree with its dependencies installed. The brief is the only guard, so it names what the seat must not touch, and a judging seat's brief says it changes no files.
 - Put the seat's whole prompt in `<brief-file>`. `<output-file>` holds its transcript, and its final message is its report.
-- The script's exit code is the seat's. A nonzero exit is a dropout: say so and continue with the other seats.
+- The script's last line gives the seat's exit code and its Codex session id. If the seat dropped because the model service failed, such as a 502 or a host that does not resolve, wait until the service answers, then run the script again with that session id and a brief that says to continue from where it stopped. Any other nonzero exit is a dropout: say so and continue with the other seats.
 - The model comes from the user's Codex configuration, so a seat needs a working `codex` login or gateway.
-- Families go by model: `codex:gpt-*`, `codex:grok-*`, `codex:k3`, `codex:glm-*`, and `codex:deepseek-*` are each a family other than Claude. Any of them can serve where a skill asks for another family.
+- Families go by model: `codex:gpt-*`, `codex:gemini-*`, `codex:grok-*`, `codex:k3`, `codex:glm-*`, and `codex:deepseek-*` are each a family other than Claude. Any of them can serve where a skill asks for another family.
 
 ## setup-pstack
 
@@ -57,7 +58,7 @@ Claude Code loads every `.md` file in `~/.claude/rules/` into each new session, 
 
 - Detect. The detected models are the `model` values that the `Agent` tool schema lists, each with an effort from its `effort` values. Write a real model as `<model> <effort>`, such as `opus xhigh`. The effort is the last token, so the budget step works as written.
 - Keep. A role entry that starts with `codex:` is a real seat. Keep it as written when you rewrite the file, and never mark it as undetected.
-- Defaults. Map each default slug with the rows above: `claude-opus-5-5-xhigh` is `opus xhigh`, and `grok-4.7-xhigh-fast` is `inherit-parent`.
+- Defaults. Map each default slug with the rows above: `claude-opus-5-5-xhigh-fast` is `opus xhigh`, `claude-opus-5-5-high-fast` is `opus high`, `claude-fable-5-2-high` is `fable high`, and `gemini-4-neon-xhigh` is `inherit-parent`.
 - Write. Write `~/.claude/rules/pstack-models.md` with no frontmatter, then the comment lines, the `# budget` line, and one line per role from step 5. Overwrite the whole file. Never put the role lines in `CLAUDE.md` or `AGENTS.md`.
 
 ## Paths

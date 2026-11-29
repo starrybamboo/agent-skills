@@ -1,13 +1,13 @@
 # Claude Code dependency and invocation audit
 
-Audit scope: pstack 0.15.36 and Cursor Team Kit 1.2.0, both pinned to `cursor/plugins` commit `ae5650febf4320793844c12c4adaa937f417f8da`. The collection entry points are those in `skills-manifest.json`, not every source file retained under a vendor directory.
+Audit scope: pstack 0.15.48 and Cursor Team Kit 1.2.0, both pinned to `cursor/plugins` commit `b7b93c36be9bcc36a74db438e0fd385d660bc559`. The collection entry points are those in `skills-manifest.json`, not every source file retained under a vendor directory.
 
 ## Result
 
-- 62 active skills: 58 pstack skills and four selected companion skills.
-- 162 Markdown files inspected by the reference scanner. Of 356 relative link occurrences, 355 resolve and one is the literal `[...](url)` example in the `why` synthesizer template.
+- 63 active skills: 59 pstack skills and four selected companion skills.
+- 142 Markdown files inspected by the reference scanner. Of 336 relative link occurrences, all 336 resolve.
 - No unclassified skill name was found by the scanner's explicit-name patterns. Host commands and examples are classified separately; this is not a claim that all prose references can be parsed automatically.
-- 57 skills retain `disable-model-invocation: true`. The five model-invocable entries are setup-pstack, deslop, control-cli, control-ui and verify-this. This explains why a pstack-only installation can expose just setup-pstack in the automatic listing.
+- 58 skills retain `disable-model-invocation: true`. The five model-invocable entries are setup-pstack, deslop, control-cli, control-ui and verify-this. This explains why a pstack-only installation can expose just setup-pstack in the automatic listing.
 - The source and manifests pass integrity validation. A deliberately broken link and unknown skill name are detected by the audit regression test.
 - Script syntax inspection covered 42 non-corpus helper files. TypeScript was also parsed with the TypeScript compiler (38 files, no syntax diagnostics). This is not a full type check or runtime test. A Node `--check` failure on a Bun-targeted TypeScript file was an unsuitable check, not an established upstream defect.
 
@@ -16,7 +16,7 @@ Audit scope: pstack 0.15.36 and Cursor Team Kit 1.2.0, both pinned to `cursor/pl
 | Area | Evidence | Consequence and treatment |
 | --- | --- | --- |
 | Companion dependencies | pstack's `not shipped here` section and poteto-mode triggers | deslop, control-cli and control-ui are now exposed through cursor-team-kit; verify-this is included because control-ui references it. Original text is unchanged. |
-| Skill authoring | automate-me, reflect and the authoring-a-skill playbook reference Cursor's create-skill | The public sources do not supply that builtin. Do not label another authoring skill as the same implementation. A host-native replacement needs an explicit mapping. |
+| Skill authoring | automate-me, reflect and the authoring-a-skill playbook reference Cursor's create-skill | The public sources do not supply that builtin. The [Codex adapter](../harness/codex/adapter/references/codex-adapter.md#host-skill-authoring) maps it to an available host skill-creator, preserving caller scope and approvals and reporting unsupported loops. This is a replacement, not the same implementation; Claude Code still needs its own verified authoring tool. |
 | Visual summaries | ketchup references `/visualize` | It is not a skill in this collection. Screenshots, Mermaid and supported artifact rendering remain distinct alternatives; do not claim a missing native visualization tool ran. |
 | Autonomous wakeup | autonomous-run requires Cursor's `/loop`; the adapter has no explicit loop row | Claude Code has its own documented loop, but session lifetime and wake behavior must be checked on the actual host. Installing pstack does not configure scheduling. |
 | Cross-model review | arena requires a judge from another family; the Claude adapter maps non-Claude slugs to the session model | Separate agents can still be useful, but this is not evidence of different model families. Follow the documented unavailable-judge path instead of claiming diversity. |
@@ -81,6 +81,7 @@ The portable companion manifest does not activate unrelated kit workflows, Curso
 | [principle-type-system-discipline](../plugins/pstack/skills/principle-type-system-discipline/SKILL.md) | Explicit | Guidance; apply within the host tools and project constraints |
 | [recall](../plugins/pstack/skills/recall/SKILL.md) | Explicit | Use Claude workspace transcript layout; optional connected sources remain conditional |
 | [reflect](../plugins/pstack/skills/reflect/SKILL.md) | Explicit | Transcript mapping; substantive authoring references missing create-skill builtin |
+| [reframe](../plugins/pstack/skills/reframe/SKILL.md) | Explicit | Guidance; opens cited links against local files and code |
 | [setup-pstack](../plugins/pstack/skills/setup-pstack/SKILL.md) | Model-invocable | Actual host Agent model/effort schema; no automatic cross-provider routing |
 | [sharpen](../plugins/pstack/skills/sharpen/SKILL.md) | Explicit | Guidance; apply within the host tools and project constraints |
 | [show-me-your-work](../plugins/pstack/skills/show-me-your-work/SKILL.md) | Explicit | Bundled Bash log helper; writable task-owned output |
