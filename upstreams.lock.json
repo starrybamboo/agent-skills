@@ -9,7 +9,7 @@
       "destination": "plugins/pstack",
       "license": "MIT",
       "patches": "patches/pstack",
-      "revision": "4d5593ed7f5d978ab643800443aad3d8c131d289",
+      "revision": "837719080ab799afe01f1ed142f0feb64a6302bf",
       "version": "0.15.49",
       "patchFiles": {
         "0001-multi-model-seats.patch": "e49d57b2be150d9c9c53fb1f9dbed93bb56f88a2418d745d37a2c9a64305b026"
@@ -2549,7 +2549,7 @@
           "verify-this"
         ]
       },
-      "revision": "4d5593ed7f5d978ab643800443aad3d8c131d289",
+      "revision": "837719080ab799afe01f1ed142f0feb64a6302bf",
       "version": "1.2.0",
       "files": {
         ".claude-plugin/plugin.json": {
