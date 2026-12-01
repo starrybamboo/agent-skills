@@ -4,8 +4,8 @@
   "adapterVersion": "1",
   "source": {
     "name": "pstack",
-    "version": "0.15.49",
-    "revision": "837719080ab799afe01f1ed142f0feb64a6302bf",
+    "version": "0.15.50",
+    "revision": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9",
     "directory": "plugins/pstack"
   },
   "skills": [
