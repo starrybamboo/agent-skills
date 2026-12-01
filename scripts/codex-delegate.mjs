@@ -94,7 +94,7 @@ function parseNpmCmdJsTarget(cmdPath) {
     const text = readFileSync(cmdPath, 'utf8');
     const match = text.match(/"%dp0%\\([^"]+\.(?:m?js|cjs))"/i);
     if (!match) return null;
-    const candidate = resolve(dirname(cmdPath), match[1]);
+    const candidate = resolve(dirname(cmdPath), match[1].replace(/\\/g, '/'));
     return existsSync(candidate) ? candidate : null;
   } catch {
     return null;
