@@ -12,6 +12,7 @@
     "codex:install": "node scripts/codex-harness.mjs install",
     "codex:status": "node scripts/codex-harness.mjs status",
     "audit:skills": "node scripts/audit-skills.mjs",
+    "delegate": "node scripts/codex-delegate.mjs",
     "test": "npm run validate && npm run codex:check && node --test scripts/*.test.mjs"
   },
   "engines": {
