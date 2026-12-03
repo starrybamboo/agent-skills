@@ -5,7 +5,7 @@
   "source": {
     "name": "pstack",
     "version": "0.15.50",
-    "revision": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9",
+    "revision": "2c2c4f1991c216e7e861971c072ce52c1fb5a8e0",
     "directory": "plugins/pstack"
   },
   "skills": [
