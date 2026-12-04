@@ -12,8 +12,8 @@
       "destination": "plugins/pstack",
       "license": "MIT",
       "patches": "patches/pstack",
-      "revision": "2c2c4f1991c216e7e861971c072ce52c1fb5a8e0",
-      "version": "0.15.50",
+      "revision": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+      "version": "0.15.51",
       "patchFiles": {
         "0001-multi-model-seats.patch": "e49d57b2be150d9c9c53fb1f9dbed93bb56f88a2418d745d37a2c9a64305b026"
       }
@@ -34,7 +34,7 @@
           "verify-this"
         ]
       },
-      "revision": "2c2c4f1991c216e7e861971c072ce52c1fb5a8e0",
+      "revision": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
       "version": "1.2.0"
     }
   ],
@@ -170,6 +170,13 @@
       "source": "pstack",
       "entrypoint": "plugins/pstack/skills/no-comments/SKILL.md",
       "description": "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints.",
+      "disableModelInvocation": true
+    },
+    {
+      "name": "no-prose",
+      "source": "pstack",
+      "entrypoint": "plugins/pstack/skills/no-prose/SKILL.md",
+      "description": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose.",
       "disableModelInvocation": true
     },
     {

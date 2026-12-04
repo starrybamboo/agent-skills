@@ -137,6 +137,13 @@
       "disableModelInvocation": true
     },
     {
+      "name": "no-prose",
+      "source": "pstack",
+      "entrypoint": "plugins/pstack/skills/no-prose/SKILL.md",
+      "description": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose.",
+      "disableModelInvocation": true
+    },
+    {
       "name": "poteto-help",
       "source": "pstack",
       "entrypoint": "plugins/pstack/skills/poteto-help/SKILL.md",

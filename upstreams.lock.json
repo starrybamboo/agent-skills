@@ -9,14 +9,14 @@
       "destination": "plugins/pstack",
       "license": "MIT",
       "patches": "patches/pstack",
-      "revision": "2c2c4f1991c216e7e861971c072ce52c1fb5a8e0",
-      "version": "0.15.50",
+      "revision": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+      "version": "0.15.51",
       "patchFiles": {
         "0001-multi-model-seats.patch": "e49d57b2be150d9c9c53fb1f9dbed93bb56f88a2418d745d37a2c9a64305b026"
       },
       "files": {
         ".claude-plugin/plugin.json": {
-          "sha256": "b53226222400b16ef71dca15a01549dc6f7f5e8c3b21e3e23c41d954f0735c57",
+          "sha256": "2c873f28bbb638662ccbf5fcd9600c26fe872b63eb04a1fb29e773fe4044a622",
           "executable": false
         },
         "agents/comment-sicko.md": {
@@ -60,7 +60,7 @@
           "executable": false
         },
         "docs/guide/09-make-it-yours.md": {
-          "sha256": "4df83ef7dc44364921a9663c7d426a1b4d0acab6a0490ef1769257b51b74e65a",
+          "sha256": "13b1a5d079d5d493f9e9ab97bf3461b7eacd882bdc848bcb75bfd3ae810ddd51",
           "executable": false
         },
         "docs/guide/10-recipes-and-pitfalls.md": {
@@ -104,11 +104,11 @@
           "executable": false
         },
         "plugin.json": {
-          "sha256": "b53226222400b16ef71dca15a01549dc6f7f5e8c3b21e3e23c41d954f0735c57",
+          "sha256": "2c873f28bbb638662ccbf5fcd9600c26fe872b63eb04a1fb29e773fe4044a622",
           "executable": false
         },
         "README.md": {
-          "sha256": "b01ab1074abc63a368247e7213fa86d8a101c22fd6d6e823560df83102d785d9",
+          "sha256": "311868b5f11cde627bcb636cd651f9cc61f86227c5c9badf09849c019fdde9c0",
           "executable": false
         },
         "scripts/codex-seat.sh": {
@@ -203,16 +203,20 @@
           "sha256": "bf4ed029ba60cd34e7f068079fd3e16a686a8c2b4cafeef26d0a77831bd22142",
           "executable": false
         },
+        "skills/no-prose/SKILL.md": {
+          "sha256": "f79c8f7f4ae592261bb6507b78ea424762765931c5eee9ac4d17cfb6b6d11658",
+          "executable": false
+        },
         "skills/poteto-help/references/prompting.md": {
           "sha256": "463f450c44a60afd001a2f69fdf8a5dea174351f339369b12ec3c41515e564d3",
           "executable": false
         },
         "skills/poteto-help/references/recipes.md": {
-          "sha256": "5323aca73a39a3b607c2bb22cd33551fe893563dfd4b104df838da010e9fc702",
+          "sha256": "2ae5ce6cfd8724a23a01e95863768aa30f2128564327a5abb688a336f31727ce",
           "executable": false
         },
         "skills/poteto-help/SKILL.md": {
-          "sha256": "3583408ebe8d69140fd96fc0b088a1d9300319fdb44c6623a9184c9281978a0e",
+          "sha256": "91a5d20b0ef6574dac2d4c7217542be02489c960afdac217f0fa566d296986d8",
           "executable": false
         },
         "skills/poteto-mode/playbooks/authoring-a-skill.md": {
@@ -240,7 +244,7 @@
           "executable": false
         },
         "skills/poteto-mode/playbooks/eval.md": {
-          "sha256": "369bfda8bf305fb57bf4cabada7862c41dc21f1dc0ad7993cfcd29d0a4d99a68",
+          "sha256": "196940939bf05151705705e333ef73e12beabe8c362f4a4593aa69fe6705cb9f",
           "executable": false
         },
         "skills/poteto-mode/playbooks/feature.md": {
@@ -2549,7 +2553,7 @@
           "verify-this"
         ]
       },
-      "revision": "2c2c4f1991c216e7e861971c072ce52c1fb5a8e0",
+      "revision": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
       "version": "1.2.0",
       "files": {
         ".claude-plugin/plugin.json": {
