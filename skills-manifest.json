@@ -12,7 +12,7 @@
       "destination": "plugins/pstack",
       "license": "MIT",
       "patches": "patches/pstack",
-      "revision": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+      "revision": "a19705b938adff9da71d626b13e8c7901370f8ef",
       "version": "0.15.51",
       "patchFiles": {
         "0001-multi-model-seats.patch": "e49d57b2be150d9c9c53fb1f9dbed93bb56f88a2418d745d37a2c9a64305b026"
@@ -34,7 +34,7 @@
           "verify-this"
         ]
       },
-      "revision": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+      "revision": "a19705b938adff9da71d626b13e8c7901370f8ef",
       "version": "1.2.0"
     }
   ],
