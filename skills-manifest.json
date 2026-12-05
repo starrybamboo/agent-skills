@@ -12,8 +12,8 @@
       "destination": "plugins/pstack",
       "license": "MIT",
       "patches": "patches/pstack",
-      "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
-      "version": "0.15.48",
+      "revision": "a19705b938adff9da71d626b13e8c7901370f8ef",
+      "version": "0.15.51",
       "patchFiles": {
         "0001-multi-model-seats.patch": "e49d57b2be150d9c9c53fb1f9dbed93bb56f88a2418d745d37a2c9a64305b026"
       }
@@ -34,7 +34,7 @@
           "verify-this"
         ]
       },
-      "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+      "revision": "a19705b938adff9da71d626b13e8c7901370f8ef",
       "version": "1.2.0"
     }
   ],
@@ -170,6 +170,13 @@
       "source": "pstack",
       "entrypoint": "plugins/pstack/skills/no-comments/SKILL.md",
       "description": "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints.",
+      "disableModelInvocation": true
+    },
+    {
+      "name": "no-prose",
+      "source": "pstack",
+      "entrypoint": "plugins/pstack/skills/no-prose/SKILL.md",
+      "description": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose.",
       "disableModelInvocation": true
     },
     {
@@ -400,7 +407,7 @@
       "name": "statechart",
       "source": "pstack",
       "entrypoint": "plugins/pstack/skills/statechart/SKILL.md",
-      "description": "Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. The report gives the shortest path to each state that breaks a rule. Use for /statechart, or to show a bug as a path through states.",
+      "description": "Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma graphs, proof trees, gaps, failing steps, native code, and custom axioms for Lean 4. Use for /statechart.",
       "disableModelInvocation": true
     },
     {
