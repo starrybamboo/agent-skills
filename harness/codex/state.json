@@ -4,8 +4,8 @@
   "adapterVersion": "1",
   "source": {
     "name": "pstack",
-    "version": "0.15.48",
-    "revision": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+    "version": "0.15.51",
+    "revision": "c6a1d764ee9eb0308ee099e17c04e566c76128b9",
     "directory": "plugins/pstack"
   },
   "skills": [
@@ -28,6 +28,7 @@
     "maintain-verification-skill",
     "make-bot-ui",
     "no-comments",
+    "no-prose",
     "poteto-help",
     "poteto-mode",
     "principle-attack-the-premise",
