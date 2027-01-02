@@ -137,6 +137,13 @@
       "disableModelInvocation": true
     },
     {
+      "name": "no-prose",
+      "source": "pstack",
+      "entrypoint": "plugins/pstack/skills/no-prose/SKILL.md",
+      "description": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose.",
+      "disableModelInvocation": true
+    },
+    {
       "name": "poteto-help",
       "source": "pstack",
       "entrypoint": "plugins/pstack/skills/poteto-help/SKILL.md",
@@ -364,7 +371,7 @@
       "name": "statechart",
       "source": "pstack",
       "entrypoint": "plugins/pstack/skills/statechart/SKILL.md",
-      "description": "Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. The report gives the shortest path to each state that breaks a rule. Use for /statechart, or to show a bug as a path through states.",
+      "description": "Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma graphs, proof trees, gaps, failing steps, native code, and custom axioms for Lean 4. Use for /statechart.",
       "disableModelInvocation": true
     },
     {
